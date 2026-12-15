@@ -204,6 +204,7 @@ h1,h2,h3{font-family:var(--font-display);line-height:1.1;text-wrap:balance;margi
 .cam .zones .zl{left:0;top:25%;bottom:25%;width:24%}
 .cam .zones .zr{right:0;top:25%;bottom:25%;width:24%}
 .cam .zones .hit{background:rgba(255,198,58,.6)}
+[hidden]{display:none!important}
 .cam .off{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;padding:16px;font-weight:700}
 .camnote{border-left:6px solid var(--sun);background:#FFF6D6;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;margin-top:10px}
 .det{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:800}
@@ -1096,7 +1097,7 @@ function camPanel({ zones = false }){
         note.textContent = 'Kamera açılamadı. Paylaşılan sayfa tarayıcıdan kamera izni alamıyor olabilir. Canlı kamerayla oynamak için oyunun bilgisayara indirilen sürümünü (Kod_Kasifleri.html) Chrome ile açın. Bu sırada aşağıdaki butonlarla oynayabilirsiniz.';
       }
     },
-    stop(){ clearInterval(timer); timer = null; if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; }
+    stop(){ clearInterval(timer); timer = null; if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; video.srcObject = null; off.hidden = false; }
   };
   return api;
 }
